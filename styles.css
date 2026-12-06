@@ -146,7 +146,7 @@ nav a[aria-current]::after { transform: scaleX(1); }
 .hero h1 { max-width: 22ch; font-size: clamp(2.4rem, 1.65rem + 4vw, 4.65rem); }
 .hero .intro { max-width: 43rem; }
 .portrait-frame {
-  width: min(14rem, 65vw);
+  width: min(16.8rem, 78vw);
   margin: var(--s4) auto 0;
   padding: .4rem;
   border: 2px solid #0b5fd1;
