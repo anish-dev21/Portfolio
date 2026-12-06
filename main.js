@@ -106,9 +106,7 @@ if (navigation) {
     const bounds = timeline.getBoundingClientRect();
     const progress = (innerHeight * 0.8 - bounds.top) / Math.max(1, bounds.height);
     timeline.style.setProperty('--timeline-progress', Math.min(1, Math.max(0, progress)));
-    if (scrollY + root.clientHeight >= root.scrollHeight - 2 || links.at(-1).hasAttribute('aria-current')) {
-      updateScrollSpy();
-    }
+    updateScrollSpy();
   }
 
   function observeSections() {
