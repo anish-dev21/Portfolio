@@ -177,3 +177,35 @@ nav a[aria-current]::after { transform: scaleX(1); }
   .mark:hover .developer-mark { transform: translateY(-2px); }
   .education-card:hover { transform: translateY(-2px); }
 }
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--s2);
+}
+.event-card {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  overflow: hidden;
+}
+.event-card:focus-within, .event-card:hover { border-color: var(--accent); }
+.event-art {
+  display: grid;
+  place-items: center;
+  min-height: 7rem;
+  border-bottom: 1px solid var(--line);
+}
+.event-art--start { background: #e8f4ec; color: #235d46; }
+.event-art--make { background: #f0ebff; color: #59419e; }
+.event-art--tum { background: #eaf3ff; color: #24599e; }
+.event-copy {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: .55rem;
+  padding: var(--s3);
+}
+.event-copy .period { margin: 0; }
+.event-copy a { justify-self: start; }
