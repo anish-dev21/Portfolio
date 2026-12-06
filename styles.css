@@ -409,3 +409,85 @@ body:has(.account-rail) .footer { padding-bottom: 4.5rem; }
   color: var(--ink);
   font-size: .85em;
 }
+
+.record-player {
+  max-width: 62rem;
+  margin-top: var(--s4);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+.record-player h3 { margin-bottom: .85rem; font-size: 1.35rem; }
+.record-picker { min-width: 0; margin: 0; padding: 0; border: 0; }
+.record-legend { padding: 0; margin-bottom: .45rem; color: var(--muted); font-size: .85rem; }
+.record-picker > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+}
+.record-picker > label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.3rem;
+  margin: 0 .25rem .4rem 0;
+  padding: .3rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: .87rem;
+  cursor: pointer;
+}
+.record-picker > label > span:first-child { font: 700 .8rem/1 ui-monospace, monospace; }
+.record-picker > input:checked + label { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.record-picker > input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
+.record-sides {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 4vw, 2rem);
+  margin-top: .75rem;
+}
+.record-sides h4 { margin: 0 0 .75rem; font-size: 1.05rem; }
+.record-sides .tags li { background: var(--bg); border: 1px solid var(--line); }
+.vinyl {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #444d5c;
+  border-radius: 50%;
+  background: conic-gradient(from 64deg, #12151b, #363c49 17%, #151820 33%, #11141a 52%, #363c49 67%, #151820 85%, #12151b);
+}
+.vinyl::before {
+  content: "";
+  position: absolute;
+  inset: .6rem;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 4px, #ffffff1f 4px 5px);
+}
+.vinyl-label {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 39%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e7ae65;
+  color: #28190b;
+  font: 700 1rem/1 ui-monospace, monospace;
+}
+#record-classical:checked ~ .record-sides .vinyl-label { background: #b6c8fe; color: #17244e; }
+#record-rock:checked ~ .record-sides .record-classical,
+#record-rock:checked ~ .record-sides .vinyl-b,
+#record-classical:checked ~ .record-sides .record-rock,
+#record-classical:checked ~ .record-sides .vinyl-a { display: none; }
+@media (max-width: 35rem) {
+  .record-sides { grid-template-columns: 1fr; }
+  .vinyl { width: 6rem; }
+}
