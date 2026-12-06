@@ -506,3 +506,42 @@ body:has(.account-rail) .footer { padding-bottom: 4.5rem; }
   background: var(--accent);
 }
 .record-classical .tags { margin-top: .75rem; }
+
+.screen-list {
+  max-width: 62rem;
+  margin-top: var(--s4);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+.screen-list h3 { margin-bottom: var(--s2); font-size: 1.35rem; }
+.screen-group + .screen-group { margin-top: var(--s3); }
+.screen-group h4 { margin: 0 0 .65rem; font-size: 1rem; }
+.screen-favourites {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.screen-favourites li {
+  display: grid;
+  align-content: start;
+  gap: .2rem;
+  padding: .65rem .8rem;
+  border-radius: .65rem;
+  background: var(--tint);
+  color: var(--tint-ink);
+}
+.screen-favourites li span { font-size: .82rem; }
+.screen-suggestions > div {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .35rem;
+  margin-top: .5rem;
+}
+.screen-suggestions dt { font-size: .88rem; font-weight: 650; }
+.screen-suggestions .tags li { background: var(--bg); border: 1px solid var(--line); }
