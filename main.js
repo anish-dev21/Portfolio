@@ -11,7 +11,7 @@ const translationTargets = [
     de: node.getAttribute(key),
   }))
 );
-const cv = document.querySelector('#cv-download');
+const cvDownloads = document.querySelectorAll('[data-cv-download]');
 const pageLinks = [...document.querySelectorAll('a[href="./"], a[href="impressum.html"], a[href="datenschutz.html"]')]
   .map(node => ({ node, path: node.getAttribute('href') }));
 let language = 'en';
@@ -37,7 +37,9 @@ function setLanguage(next) {
   for (const button of languageButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === next));
   }
-  if (cv) cv.href = `assets/CV_Anish_Biswas_${next.toUpperCase()}.pdf`;
+  for (const link of cvDownloads) {
+    link.href = `assets/CV_Anish_Biswas_${next.toUpperCase()}.pdf`;
+  }
   for (const link of pageLinks) {
     link.node.setAttribute('href', `${link.path}?lang=${next}`);
   }
