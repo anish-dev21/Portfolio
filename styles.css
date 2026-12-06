@@ -287,3 +287,51 @@ body:has(.account-rail) .footer { padding-bottom: 4.5rem; }
 .language-group h5 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
 .certificate-links a { display: inline-block; padding: .15rem .25rem; }
 .publication-card > a { justify-self: start; font-weight: 650; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000;
+  --surface: #15181e;
+  --ink: #f1f5fb;
+  --muted: #b7c1d0;
+  --line: #303946;
+  --accent: #88b9ff;
+  --on-accent: #071524;
+}
+:root[data-theme="dark"] .developer-mark { background: #0b5fd1; color: #fff; }
+:root[data-theme="dark"] .school img,
+:root[data-theme="dark"] .employer img { background: #fff; }
+:root[data-theme="dark"] img[src="assets/icons/github.svg"] { filter: invert(1); }
+:root[data-theme="dark"] .event-art--start { background: #11251b; color: #8bcfa8; }
+:root[data-theme="dark"] .event-art--make { background: #211b36; color: #c1a8ff; }
+:root[data-theme="dark"] .event-art--tum { background: #152338; color: #99c4ff; }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); background: var(--surface); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle[hidden], .theme-toggle .theme-sun,
+.theme-toggle[aria-pressed="true"] .theme-moon { display: none; }
+.theme-toggle[aria-pressed="true"] .theme-sun { display: block; }
+
+@media (min-width: 62rem) {
+  .bar:not(.portfolio-bar) .header-tools { grid-column: 3; }
+}
+@media (max-width: 24rem) {
+  .header-cv span { display: none; }
+  .header-cv { min-width: 2.25rem; justify-content: center; }
+}
+@media (min-width: 82rem) and (max-width: 87rem) {
+  .portfolio-bar nav a { padding-inline: .45rem; }
+}

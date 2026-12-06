@@ -1,4 +1,21 @@
 const root = document.documentElement;
+const themeToggle = document.querySelector('.theme-toggle');
+
+if (themeToggle) {
+  themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  themeToggle.hidden = false;
+  themeToggle.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = theme;
+    themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // The switch still works for the open page.
+    }
+  });
+}
+
 const languageButtons = [...document.querySelectorAll('[data-lang]')];
 const translationTargets = [
   ['data-de', null],
