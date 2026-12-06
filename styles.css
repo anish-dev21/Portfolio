@@ -532,12 +532,30 @@ body:has(.account-rail) .footer { padding-bottom: 4.5rem; }
   list-style: none;
 }
 .screen-favourites li {
+  --film-stock: #242a34;
+  position: relative;
   display: grid;
-  align-content: start;
-  gap: .2rem;
-  padding: .65rem .8rem;
-  border-radius: .65rem;
+  align-content: center;
+  gap: .25rem;
+  min-height: 7rem;
+  padding: .8rem;
+  border: solid var(--film-stock);
+  border-width: 1rem .3rem;
+  border-radius: .5rem;
   background: var(--tint);
   color: var(--tint-ink);
 }
-.screen-favourites li span { font-size: .82rem; }
+
+.screen-favourites li::before,
+.screen-favourites li::after {
+  content: "";
+  position: absolute;
+  inset-inline: .35rem;
+  height: .3rem;
+  background: repeating-linear-gradient(90deg, #c0c6d0 0 .45rem, transparent .45rem .8rem);
+}
+
+.screen-favourites li::before { top: -.65rem; }
+.screen-favourites li::after { bottom: -.65rem; }
+.screen-favourites li strong { font-size: .82rem; font-weight: 600; }
+.screen-favourites li span { font-size: 1.06rem; font-weight: 700; }
