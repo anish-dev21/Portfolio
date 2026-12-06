@@ -1,16 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#1259bb"/>
-  <g transform="translate(5 5) scale(.92)" color="#fff">
-  <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-    <ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(-25 12 12)"/>
-    <ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(35 12 12)"/>
-    <ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(95 12 12)"/>
-  </g>
-  <g fill="currentColor">
-    <circle cx="12" cy="12" r="1.65"/>
-    <circle cx="13" cy="2.1" r="1.65"/>
-    <circle cx="4.2" cy="18.2" r="1.65"/>
-    <circle cx="20.2" cy="17.7" r="1.65"/>
-  </g>
+  <rect width="32" height="32" rx="8" fill="#0b5fd1"/>
+  <g transform="translate(4 4)" color="#fff" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="1" />
+  <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" />
+  <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" />
   </g>
 </svg>
