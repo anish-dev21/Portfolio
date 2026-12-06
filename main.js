@@ -20,12 +20,12 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let stopIntroTyping;
 
 function animateIntro() {
-  const intro = document.querySelector('.intro');
+  const intro = document.querySelector('.hero-tagline');
   if (!intro || reducedMotion.matches) return;
 
   const characters = Array.from(intro.querySelector('.intro-text').textContent);
   const display = intro.querySelector('.intro-typing');
-  const duration = 3600;
+  const duration = 4200;
   let start;
   let frame;
 
