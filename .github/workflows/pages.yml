@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p _site/assets
           cp index.html styles.css main.js impressum.html datenschutz.html robots.txt sitemap.xml CNAME _site/
-          cp favicon.svg CV_Anish_Biswas.pdf _site/assets/
+          cp -R assets/. _site/assets/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
