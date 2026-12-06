@@ -270,3 +270,10 @@ body:has(.account-rail) .footer { padding-bottom: 4.5rem; }
   .header-cv span { display: none; }
   .header-cv { min-width: 2.25rem; justify-content: center; }
 }
+
+.about-copy p + p { margin-top: var(--s2); }
+.language-group > h4 { margin: 0 0 .75rem; font-size: 1.15rem; }
+.language-group + .language-group, .native-languages { margin-top: var(--s3); }
+.language-group h5 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.certificate-links a { display: inline-block; padding: .15rem .25rem; }
+.publication-card > a { justify-self: start; font-weight: 650; }
