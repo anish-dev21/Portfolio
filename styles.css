@@ -94,8 +94,7 @@ nav a::after { content: ""; position: absolute; inset: auto .55rem .1rem; height
 nav a[aria-current]::after { transform: scaleX(1); }
 .hero h1 { animation: enter 500ms both; }
 .hero h1 > span + span { color: var(--accent); }
-.portrait-crop { overflow: hidden; }
-.portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transform: scale(1.3); transform-origin: 50% 34%; }
+.portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 
 .timeline { position: relative; }
 .timeline::before { content: ""; position: absolute; top: .55rem; bottom: 0; left: var(--s3); width: 1px; background: var(--accent); transform: scaleY(var(--timeline-progress, 0)); transform-origin: top; }
@@ -147,11 +146,12 @@ nav a[aria-current]::after { transform: scaleX(1); }
 .hero h1 { max-width: 22ch; font-size: clamp(2.4rem, 1.65rem + 4vw, 4.65rem); }
 .hero .intro { max-width: 43rem; }
 .portrait-frame {
-  width: min(15rem, 74vw);
+  width: min(14rem, 65vw);
   margin: var(--s4) auto 0;
-  padding: .3rem;
+  padding: .4rem;
   border: 2px solid #0b5fd1;
-  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 .75rem 2rem rgba(20, 23, 28, .12);
 }
 .employer, .school { display: flex; align-items: center; gap: .75rem; }
 .employer img, .school img { flex: none; object-fit: contain; border-radius: var(--radius); border: 1px solid var(--line); }
