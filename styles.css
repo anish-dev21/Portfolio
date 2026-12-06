@@ -146,6 +146,7 @@ nav a[aria-current]::after { transform: scaleX(1); }
 .hero h1 { max-width: 22ch; font-size: clamp(2.4rem, 1.65rem + 4vw, 4.65rem); }
 .hero .intro { max-width: 43rem; }
 .portrait-frame {
+  position: relative;
   width: min(14rem, 65vw);
   margin: var(--s4) auto 0;
   padding: .4rem;
@@ -398,4 +399,17 @@ body:has(.account-rail) .footer { padding-bottom: 4.5rem; }
   .portfolio-bar { grid-template-columns: minmax(0, 1fr) auto; gap: .15rem var(--s1); }
   .portfolio-bar nav { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; }
   .portfolio-bar .header-tools { grid-column: 2; }
+}
+
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  right: 9%;
+  bottom: 9%;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: .2rem solid var(--bg);
+  border-radius: 50%;
+  background: #0b5fd1;
+  pointer-events: none;
 }
