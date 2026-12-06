@@ -16,6 +16,44 @@ if (themeToggle) {
   });
 }
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let stopIntroTyping;
+
+function animateIntro() {
+  const intro = document.querySelector('.hero-tagline');
+  if (!intro || reducedMotion.matches) return;
+
+  const characters = Array.from(intro.querySelector('.intro-text').textContent);
+  const display = intro.querySelector('.intro-typing');
+  const duration = 4200;
+  let start;
+  let frame;
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    intro.classList.remove('is-typing');
+    display.textContent = '';
+    reducedMotion.removeEventListener('change', stop);
+    stopIntroTyping = undefined;
+  }
+
+  function type(now) {
+    start ??= now;
+    const count = Math.floor((now - start) / duration * characters.length);
+    if (count >= characters.length) {
+      stop();
+      return;
+    }
+    display.textContent = characters.slice(0, count).join('');
+    frame = requestAnimationFrame(type);
+  }
+
+  stopIntroTyping = stop;
+  intro.classList.add('is-typing');
+  reducedMotion.addEventListener('change', stop);
+  frame = requestAnimationFrame(type);
+}
+
 const languageButtons = [...document.querySelectorAll('[data-lang]')];
 const translationTargets = [
   ['data-de', null],
@@ -45,6 +83,7 @@ function preferredLanguage() {
 }
 
 function setLanguage(next) {
+  stopIntroTyping?.();
   language = next;
   root.lang = next;
   for (const { node, attribute, en, de } of translationTargets) {
@@ -75,6 +114,7 @@ languageButtons.forEach(button => button.addEventListener('click', () => {
   }
 }));
 setLanguage(preferredLanguage());
+animateIntro();
 
 const navigation = document.querySelector('[data-section-nav]');
 if (navigation) {

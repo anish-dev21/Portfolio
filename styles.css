@@ -399,7 +399,9 @@ body:has(.account-rail) .footer { padding-bottom: 4.5rem; }
   .portfolio-bar .header-tools { grid-column: 2; }
 }
 
-.about-motto code {
+.project-motto { margin-top: var(--s3); }
+
+.project-motto code {
   display: inline-block;
   max-width: 100%;
   padding: .5rem .75rem;
@@ -493,20 +495,29 @@ body:has(.account-rail) .footer { padding-bottom: 4.5rem; }
 }
 
 .hero-tagline {
+  position: relative;
   margin: .85rem auto 0;
   max-width: 100%;
   color: var(--accent);
   font: 600 clamp(.92rem, 2.2vw, 1.18rem)/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
   text-wrap: balance;
 }
-.hero-tagline span { display: block; }
-
+.intro-typing { display: none; }
+.hero-tagline.is-typing .intro-text { opacity: 0; }
+.hero-tagline.is-typing .intro-typing { display: block; position: absolute; inset: 0; }
+.hero-tagline.is-typing .intro-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: .12em;
+  vertical-align: -.1em;
+  background: var(--accent);
+}
 @media (prefers-reduced-motion: no-preference) {
-  .hero-tagline span { animation: tagline-fade-in .55s ease-out both; }
-  .hero-tagline span:nth-child(2) { animation-delay: .55s; }
-  .hero-tagline span:nth-child(3) { animation-delay: 1.1s; }
+  .hero .intro { animation: hero-intro-fade-in .85s ease-out .25s both; }
 
-  @keyframes tagline-fade-in {
+  @keyframes hero-intro-fade-in {
     from { opacity: 0; }
     to { opacity: 1; }
   }
