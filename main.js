@@ -25,7 +25,7 @@ function animateIntro() {
 
   const characters = Array.from(intro.querySelector('.intro-text').textContent);
   const display = intro.querySelector('.intro-typing');
-  const duration = 2400;
+  const duration = 3600;
   let start;
   let frame;
 
