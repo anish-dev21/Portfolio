@@ -11,13 +11,10 @@ const translationTargets = [
     de: node.getAttribute(key),
   }))
 );
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const cv = document.querySelector('#cv-download');
-const stats = [...document.querySelectorAll('[data-count]')];
 const pageLinks = [...document.querySelectorAll('a[href="./"], a[href="impressum.html"], a[href="datenschutz.html"]')]
   .map(node => ({ node, path: node.getAttribute('href') }));
 let language = 'en';
-let statsPlayed = false;
 
 function preferredLanguage() {
   const parameter = new URLSearchParams(location.search).get('lang');
@@ -28,18 +25,6 @@ function preferredLanguage() {
     // The site can run in a browser that blocks storage.
   }
   return 'en';
-}
-
-function renderStat(node, value) {
-  if (node.hasAttribute('data-power')) {
-    node.querySelector('sup').textContent = Math.round(value);
-    return;
-  }
-  const digits = Number(node.dataset.decimals ?? 0);
-  node.textContent = new Intl.NumberFormat(language === 'de' ? 'de-DE' : 'en', {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  }).format(value);
 }
 
 function setLanguage(next) {
@@ -53,7 +38,6 @@ function setLanguage(next) {
     button.setAttribute('aria-pressed', String(button.dataset.lang === next));
   }
   if (cv) cv.href = `assets/CV_Anish_Biswas_${next.toUpperCase()}.pdf`;
-  stats.forEach(node => renderStat(node, Number(node.dataset.count)));
   for (const link of pageLinks) {
     link.node.setAttribute('href', `${link.path}?lang=${next}`);
   }
@@ -78,7 +62,7 @@ if (navigation) {
   const links = [...navigation.querySelectorAll('a')];
   const sections = links.map(link => document.querySelector(link.hash));
   const header = document.querySelector('.site-header');
-  const timeline = document.querySelector('.timeline');
+  const timelines = document.querySelectorAll('.timeline');
   let observer;
   let frame = 0;
 
@@ -103,9 +87,11 @@ if (navigation) {
 
   function updateTimeline() {
     frame = 0;
-    const bounds = timeline.getBoundingClientRect();
-    const progress = (innerHeight * 0.8 - bounds.top) / Math.max(1, bounds.height);
-    timeline.style.setProperty('--timeline-progress', Math.min(1, Math.max(0, progress)));
+    for (const timeline of timelines) {
+      const bounds = timeline.getBoundingClientRect();
+      const progress = (innerHeight * 0.8 - bounds.top) / Math.max(1, bounds.height);
+      timeline.style.setProperty('--timeline-progress', Math.min(1, Math.max(0, progress)));
+    }
     updateScrollSpy();
   }
 
@@ -130,17 +116,7 @@ if (navigation) {
       if (!isIntersecting) continue;
       reveal.unobserve(target);
       target.classList.add('in-view');
-      if (!target.matches('.stats') || motion.matches || statsPlayed) continue;
-      statsPlayed = true;
-      const start = performance.now();
-      function count(now) {
-        const progress = motion.matches ? 1 : Math.min(1, (now - start) / 650);
-        const eased = 1 - (1 - progress) ** 3;
-        stats.forEach(node => renderStat(node, Number(node.dataset.count) * eased));
-        if (progress < 1) requestAnimationFrame(count);
-      }
-      requestAnimationFrame(count);
     }
   }, { threshold: 0.08 });
-  document.querySelectorAll('main section[id], .timeline li, .card, .stats').forEach(node => reveal.observe(node));
+  document.querySelectorAll('main section[id], .timeline li, .card, .education-card').forEach(node => reveal.observe(node));
 }
