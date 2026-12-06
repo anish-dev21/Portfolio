@@ -491,3 +491,18 @@ body:has(.account-rail) .footer { padding-bottom: 4.5rem; }
   .record-sides { grid-template-columns: 1fr; }
   .vinyl { width: 6rem; }
 }
+
+.hero .intro { position: relative; }
+.intro-typing { display: none; }
+.intro.is-typing .intro-text { opacity: 0; }
+.intro.is-typing .intro-typing { display: block; position: absolute; inset: 0; }
+.intro.is-typing .intro-typing::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: .12em;
+  vertical-align: -.1em;
+  background: var(--accent);
+}
+.record-classical .tags { margin-top: .75rem; }
